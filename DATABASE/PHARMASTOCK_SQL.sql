@@ -1,6 +1,6 @@
 -- TABLES PRINCIPALES
 
-CREATE TABLE batiment (
+ CREATE TABLE batiment (
     id_batiment SERIAL PRIMARY KEY,
     nom_batiment VARCHAR(20),
     description TEXT,
