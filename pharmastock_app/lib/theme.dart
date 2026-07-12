@@ -24,7 +24,7 @@ class AppTheme {
       backgroundColor: primary,
       foregroundColor: Colors.white,
       elevation: 0,
-      titleTextStyle: GoogleFonts.poppins(
+      titleTextStyle: GoogleFonts.lato(
         color: Colors.white,
         fontSize: 20,
         fontWeight: FontWeight.w600,

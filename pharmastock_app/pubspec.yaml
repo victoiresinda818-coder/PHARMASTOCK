@@ -2,7 +2,9 @@ name: pharmastock_app
 description: Gestion de dépôt pharmaceutique
 publish_to: 'none'
 version: 1.0.0+1
-
+flutter:
+  assets:
+     -assets/images/
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
@@ -22,4 +24,4 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
-  uses-material-design: true
+  uses-material-design: true  
