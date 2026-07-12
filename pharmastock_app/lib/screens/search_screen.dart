@@ -16,11 +16,18 @@ class _SearchScreenState extends State<SearchScreen> {
   bool loading = false;
   bool searched = false;
 
+  // permet de lancere la recherche
   Future<void> _search(String q) async {
     if (q.isEmpty) return;
-    setState(() { loading = true; searched = true; });
+    setState(() {
+      loading = true;
+      searched = true;
+    });
     final r = await ApiService.searchProduits(q);
-    setState(() { results = r; loading = false; });
+    setState(() {
+      results = r;
+      loading = false;
+    });
   }
 
   @override
@@ -29,6 +36,7 @@ class _SearchScreenState extends State<SearchScreen> {
       appBar: AppBar(title: const Text('Recherche & Traçabilité')),
       body: Column(
         children: [
+          // la barre de recherche
           Container(
             color: AppTheme.primary,
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -53,30 +61,37 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
+          // resultats
           Expanded(
             child: loading
                 ? const Center(child: CircularProgressIndicator())
                 : !searched
-                    ? Center(child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.search, size: 80, color: Colors.grey[300]),
-                          const SizedBox(height: 16),
-                          Text('Recherchez un médicament\nou un numéro de lot',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.grey[500], fontSize: 16)),
-                        ],
-                      ))
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.search, size: 70, color: Colors.grey[300]),
+                            const SizedBox(height: 12),
+                            Text(
+                              'Recherchez un médicament\nou un numéro de lot',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: Colors.grey[400], fontSize: 15),
+                            ),
+                          ],
+                        ),
+                      )
                     : results.isEmpty
-                        ? Center(child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(Icons.search_off, size: 80, color: Colors.grey[300]),
-                              const SizedBox(height: 16),
-                              const Text('Aucun résultat trouvé',
-                                style: TextStyle(color: Colors.grey, fontSize: 16)),
-                            ],
-                          ))
+                        ? Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.search_off, size: 70, color: Colors.grey[300]),
+                                const SizedBox(height: 12),
+                                const Text('Aucun résultat trouvé',
+                                  style: TextStyle(color: Colors.grey, fontSize: 15)),
+                              ],
+                            ),
+                          )
                         : ListView.builder(
                             padding: const EdgeInsets.all(16),
                             itemCount: results.length,
@@ -94,16 +109,18 @@ class _SearchScreenState extends State<SearchScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Expanded(child: Text('${p.nom} ${p.dosage}',
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold))),
+                Expanded(
+                  child: Text('${p.nom} ${p.dosage}',
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: couleur.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(20),
@@ -117,6 +134,7 @@ class _SearchScreenState extends State<SearchScreen> {
             _infoRow(Icons.qr_code, 'Lot', p.numeroLot),
             _infoRow(Icons.location_on, 'Zone', p.zone),
             _infoRow(Icons.inventory, 'Stock', '${p.quantite} unités'),
+            // la temperature du medicament
             Row(
               children: [
                 Icon(Icons.thermostat, size: 16, color: tempColor),
@@ -128,7 +146,9 @@ class _SearchScreenState extends State<SearchScreen> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    p.temperature == '2-8°C' ? '🔵 Chaîne du froid 2-8°C' : '⚫ Température ambiante',
+                    p.temperature == '2-8°C'
+                        ? '🔵 Chaîne du froid 2-8°C'
+                        : '⚫ Température ambiante',
                     style: TextStyle(color: tempColor, fontSize: 11, fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -150,10 +170,13 @@ class _SearchScreenState extends State<SearchScreen> {
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: Colors.grey),
+          Icon(icon, size: 15, color: Colors.grey),
           const SizedBox(width: 6),
-          Text('$label: ', style: const TextStyle(color: Colors.grey, fontSize: 13)),
-          Expanded(child: Text(value, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500))),
+          Text('$label: ', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+          Expanded(
+            child: Text(value,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
+          ),
         ],
       ),
     );
