@@ -18,11 +18,16 @@ class _ScanScreenState extends State<ScanScreen> {
   Produit? produit;
   String? errorMsg;
 
+  // quand un code-barres est detecte
   void _onDetect(BarcodeCapture capture) async {
     if (scanned) return;
     final barcode = capture.barcodes.first;
     if (barcode.rawValue == null) return;
-    setState(() { scanned = true; loading = true; errorMsg = null; });
+    setState(() {
+      scanned = true;
+      loading = true;
+      errorMsg = null;
+    });
     cameraController.stop();
     final result = await ApiService.scanProduit(barcode.rawValue!);
     setState(() {
@@ -32,8 +37,13 @@ class _ScanScreenState extends State<ScanScreen> {
     });
   }
 
+  // reinitialiser pour scanner un autre produit
   void _reset() {
-    setState(() { scanned = false; produit = null; errorMsg = null; });
+    setState(() {
+      scanned = false;
+      produit = null;
+      errorMsg = null;
+    });
     cameraController.start();
   }
 
@@ -57,6 +67,7 @@ class _ScanScreenState extends State<ScanScreen> {
       ),
       body: Column(
         children: [
+          // zone camera
           Expanded(
             flex: scanned ? 1 : 2,
             child: Stack(
@@ -65,21 +76,25 @@ class _ScanScreenState extends State<ScanScreen> {
                 if (!scanned)
                   Center(
                     child: Container(
-                      width: 250, height: 250,
+                      width: 240,
+                      height: 240,
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.white, width: 3),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: const Center(
-                        child: Text('Pointez sur le code-barres',
+                        child: Text(
+                          'Pointez sur le code-barres',
                           style: TextStyle(color: Colors.white, fontSize: 14),
-                          textAlign: TextAlign.center),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
                     ),
                   ),
               ],
             ),
           ),
+          // zone resultat
           Expanded(
             flex: scanned ? 2 : 1,
             child: Container(
@@ -91,9 +106,12 @@ class _ScanScreenState extends State<ScanScreen> {
                       : errorMsg != null
                           ? _buildErreur()
                           : const Center(
-                              child: Text('Scannez un code-barres\npour identifier le produit',
+                              child: Text(
+                                'Scannez un code-barres\npour identifier le produit',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.grey))),
+                                style: TextStyle(color: Colors.grey),
+                              ),
+                            ),
             ),
           ),
         ],
@@ -109,38 +127,43 @@ class _ScanScreenState extends State<ScanScreen> {
         children: [
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  Icon(Icons.check_circle, color: couleur, size: 48),
-                  const SizedBox(height: 12),
+                  Icon(Icons.check_circle, color: couleur, size: 44),
+                  const SizedBox(height: 10),
                   Text('${p.nom} ${p.dosage}',
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   _row('Numéro de lot', p.numeroLot),
                   _row('Zone', p.zone),
                   _row('Stock', '${p.quantite} unités'),
                   _row('Température', p.temperature == '2-8°C' ? '🔵 Chaîne du froid 2-8°C' : '⚫ Ambiante'),
                   if (p.datePeremption != null)
                     _row('Péremption', p.datePeremption!.toString().substring(0, 10)),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
+                  // statut du produit
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: couleur.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(getStatutLabel(p.statut),
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: couleur, fontWeight: FontWeight.bold, fontSize: 16)),
+                      style: TextStyle(
+                        color: couleur,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      )),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
@@ -161,11 +184,12 @@ class _ScanScreenState extends State<ScanScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, color: AppTheme.danger, size: 64),
-            const SizedBox(height: 16),
-            Text(errorMsg!, textAlign: TextAlign.center,
-              style: const TextStyle(color: AppTheme.danger, fontSize: 15)),
-            const SizedBox(height: 24),
+            const Icon(Icons.error_outline, color: AppTheme.danger, size: 56),
+            const SizedBox(height: 14),
+            Text(errorMsg!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppTheme.danger, fontSize: 14)),
+            const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: _reset,
               icon: const Icon(Icons.refresh),
@@ -179,7 +203,7 @@ class _ScanScreenState extends State<ScanScreen> {
 
   Widget _row(String label, String value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
